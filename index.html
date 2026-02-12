@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LiftLog • Daily Weight & Push-Ups</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">Daily strength ritual</p>
+        <h1>Track your weight and push-ups every day.</h1>
+        <p class="subtitle">
+          Build momentum with tiny consistent actions. Your private progress is saved right in this browser.
+        </p>
+      </header>
+
+      <section class="grid">
+        <article class="card form-card">
+          <h2>Add today’s log</h2>
+          <form id="entry-form" novalidate>
+            <label for="entry-date">Date</label>
+            <input type="date" id="entry-date" required />
+
+            <label for="entry-weight">Weight (kg)</label>
+            <input
+              type="number"
+              id="entry-weight"
+              min="20"
+              max="400"
+              step="0.1"
+              placeholder="e.g. 72.4"
+              required
+            />
+
+            <label for="entry-pushups">Push-ups</label>
+            <input
+              type="number"
+              id="entry-pushups"
+              min="0"
+              max="2000"
+              step="1"
+              placeholder="e.g. 40"
+              required
+            />
+
+            <button type="submit">Save entry</button>
+            <p id="form-message" aria-live="polite"></p>
+          </form>
+        </article>
+
+        <article class="card stats-card">
+          <h2>Your highlights</h2>
+          <div class="stats" id="stats">
+            <div>
+              <span class="label">Days logged</span>
+              <span class="value" id="stat-days">0</span>
+            </div>
+            <div>
+              <span class="label">Latest weight</span>
+              <span class="value" id="stat-weight">—</span>
+            </div>
+            <div>
+              <span class="label">Latest push-ups</span>
+              <span class="value" id="stat-pushups">—</span>
+            </div>
+            <div>
+              <span class="label">7-day avg push-ups</span>
+              <span class="value" id="stat-weekly">—</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="card history-card">
+        <div class="history-header">
+          <h2>Progress history</h2>
+          <button id="reset-btn" class="ghost" type="button">Clear all data</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Weight (kg)</th>
+                <th>Push-ups</th>
+              </tr>
+            </thead>
+            <tbody id="history-body">
+              <tr class="empty-row">
+                <td colspan="3">No entries yet. Add your first log above ✨</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
